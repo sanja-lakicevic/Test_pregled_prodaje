@@ -1,0 +1,28 @@
+{
+  "evaluation": {
+    "source": {
+      "name": "neispravna_kolicina",
+      "display": "neispravna_kolicina",
+      "aggregation": "AGGREGATION_UNSPECIFIED"
+    },
+    "comparison_operator": "GREATER_THAN",
+    "threshold": {
+      "value": {
+        "double_value": 0.0
+      }
+    },
+    "notification": {
+      "notify_on_ok": true
+    }
+  },
+  "schedule": {
+    "quartz_cron_schedule": "10 29 13 * * ?",
+    "timezone_id": "Europe/Belgrade"
+  },
+  "query_lines": [
+    "",
+    "SELECT COUNT(*) AS neispravna_kolicina",
+    "FROM workspace.raw_test.stavke_porudzbine",
+    "WHERE kolicina <= 0;"
+  ]
+}

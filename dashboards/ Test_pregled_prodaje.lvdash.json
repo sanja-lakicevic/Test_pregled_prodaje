@@ -1,0 +1,475 @@
+{
+  "datasets": [
+    {
+      "name": "7d0c35e2",
+      "displayName": "prodaja_po_gradu",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.modeled_test.prodaja_po_gradu",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "6d9c93b8",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "ukupna-prodaja-danima",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "daily(datum_porudzbine)",
+                      "expression": "DATE_TRUNC(\"DAY\", `datum_porudzbine`)"
+                    },
+                    {
+                      "name": "sum(ukupna_vrednost_prodaje)",
+                      "expression": "SUM(`ukupna_vrednost_prodaje`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-weight: 700;color: #00A972;font-size: 24px;\">Ukupna prodaja po danima</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(datum_porudzbine)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(ukupna_vrednost_prodaje)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ukupna-prodaja-gradovima",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "grad",
+                      "expression": "`grad`"
+                    },
+                    {
+                      "name": "sum(ukupna_vrednost_prodaje)",
+                      "expression": "SUM(`ukupna_vrednost_prodaje`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-weight: 700;font-size: 24px;color: #00A972;\">Ukupna prodaja po gradovima</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "grad",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(ukupna_vrednost_prodaje)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "0585fe10",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "sum(broj_razlicitih_porudzbina)",
+                      "expression": "SUM(`broj_razlicitih_porudzbina`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-weight: 700;font-size: 24px;color: #99DDB4;\">Ukupan broj porudzbina</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(broj_razlicitih_porudzbina)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "izaberi-grad",
+            "queries": [
+              {
+                "name": "dashboards/01f1fa16cdf411e7b622d3ec1689143b/datasets/01f1fa1713b317bc8095fefea65e1687_grad",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "grad",
+                      "expression": "`grad`"
+                    },
+                    {
+                      "name": "grad_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:justify;display:block;\"><span style=\"font-size: 24px;color: #077A9D;\">Izaberi grad</span></span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "grad",
+                    "queryName": "dashboards/01f1fa16cdf411e7b622d3ec1689143b/datasets/01f1fa1713b317bc8095fefea65e1687_grad"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "95446a51",
+      "displayName": "Global Filters",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "a5e0f81e",
+      "displayName": "Untitled page 1",
+      "layout": [
+        {
+          "widget": {
+            "name": "a9cf26ff",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "daily(datum_porudzbine)",
+                      "expression": "DATE_TRUNC(\"DAY\", `datum_porudzbine`)"
+                    },
+                    {
+                      "name": "sum(ukupna_vrednost_prodaje)",
+                      "expression": "SUM(`ukupna_vrednost_prodaje`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-weight: 700;color: #00A972;font-size: 24px;\">Ukupna prodaja po danima</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(datum_porudzbine)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(ukupna_vrednost_prodaje)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "12de72e7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "grad",
+                      "expression": "`grad`"
+                    },
+                    {
+                      "name": "sum(ukupna_vrednost_prodaje)",
+                      "expression": "SUM(`ukupna_vrednost_prodaje`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-weight: 700;font-size: 24px;color: #00A972;\">Ukupna prodaja po gradovima</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "grad",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(ukupna_vrednost_prodaje)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "1da72eb8",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "sum(broj_razlicitih_porudzbina)",
+                      "expression": "SUM(`broj_razlicitih_porudzbina`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-weight: 700;font-size: 24px;color: #99DDB4;\">Ukupan broj porudzbina</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(broj_razlicitih_porudzbina)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f3b95e95",
+            "queries": [
+              {
+                "name": "dashboards/01f1fa16cdf411e7b622d3ec1689143b/datasets/01f1fa1713b317bc8095fefea65e1687_grad",
+                "query": {
+                  "datasetName": "7d0c35e2",
+                  "fields": [
+                    {
+                      "name": "grad",
+                      "expression": "`grad`"
+                    },
+                    {
+                      "name": "grad_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:justify;display:block;\"><span style=\"font-size: 24px;color: #077A9D;\">Izaberi grad</span></span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "grad",
+                    "queryName": "dashboards/01f1fa16cdf411e7b622d3ec1689143b/datasets/01f1fa1713b317bc8095fefea65e1687_grad"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
