@@ -1,0 +1,33 @@
+resources:
+  jobs:
+    Vezba_medallion_Pipelines:
+      name: Vezba_medallion_Pipelines
+      tasks:
+        - task_key: 01_ucitavanje_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/Vezba_gate_3/01_ucitavanje_raw
+            source: WORKSPACE
+        - task_key: 02_ciscenje_refined
+          depends_on:
+            - task_key: 01_ucitavanje_raw
+          sql_task:
+            file:
+              path: /Workspace/Users/sanja.d.lakicevic@gmail.com/Vezba_gate_3/02_ciscenje_refined.sql
+              source: WORKSPACE
+            warehouse_id: a578def61aeacaf0
+        - task_key: 03-prodaja_po_gradu
+          depends_on:
+            - task_key: 04_inkrementalno_punjenje
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/Vezba_gate_3/03_prodaja_po_gradu
+            source: WORKSPACE
+        - task_key: 04_inkrementalno_punjenje
+          depends_on:
+            - task_key: 02_ciscenje_refined
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/Vezba_gate_3/04_inkrementalno_punjenje
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/sanja.d.lakicevic@gmail.com
